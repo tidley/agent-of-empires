@@ -166,6 +166,7 @@ impl Session {
         let PromptInput {
             blocks,
             attachments,
+            ..
         } = prompt;
         let shared = self.shared.clone();
         if let Some(control) = self.control.as_ref() {

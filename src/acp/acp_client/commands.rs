@@ -13,9 +13,11 @@ use super::reset::ResetSessionOutcome;
 /// receives, and refs to the stored attachments among them, which a refusal
 /// hands back so Retry resends the same payload.
 #[derive(Debug, Clone, Default)]
-pub(super) struct PromptInput {
+pub(crate) struct PromptInput {
     pub(super) blocks: Vec<ContentBlock>,
     pub(super) attachments: Vec<PromptAttachmentRef>,
+    /// Names this prompt in the client's pre-assignment tracker; 0 when untracked.
+    pub(super) token: u64,
 }
 
 impl PromptInput {
@@ -31,6 +33,7 @@ impl From<Vec<ContentBlock>> for PromptInput {
         Self {
             blocks,
             attachments: Vec::new(),
+            token: 0,
         }
     }
 }

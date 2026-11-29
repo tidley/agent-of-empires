@@ -410,9 +410,10 @@ impl Instance {
     /// container is recreated outside this session's launch path.
     fn refresh_container_id(&mut self, container: &containers::DockerContainer) -> Result<()> {
         if let Some(sandbox) = self.sandbox_info.as_mut() {
-            sandbox.container_id = Some(container.id()?);
-            // The container's own record, so evidence cannot outlive its generation.
-            sandbox.workspace_root_identity = container.workspace_root_identity()?;
+            let id = container.id()?;
+            // The container's own record, read by the ID stored beside it.
+            sandbox.workspace_root_identity = container.workspace_root_identity(&id)?;
+            sandbox.container_id = Some(id);
         }
         Ok(())
     }
@@ -763,6 +764,11 @@ impl Instance {
         let root_before = Self::open_workspace_root(&config);
         config.workspace_root_identity = root_before.as_ref().map(|(_, identity)| *identity);
         let (container_id, created) = container.create(&config)?;
+        // A timed-out create can return a container already there, built from
+        // another config: its label, not this config's identity, describes it.
+        if !created {
+            config.workspace_root_identity = container.workspace_root_identity(&container_id)?;
+        }
         self.identity_publisher_launched = config.identity_publisher_installed
             && identity_publisher_dependencies_available(&container)
             && self.hook_session_publisher_allowed_by_argv();

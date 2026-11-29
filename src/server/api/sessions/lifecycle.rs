@@ -4841,6 +4841,7 @@ mod durable_stop_tests {
                 before_start_env: Vec::new(),
                 before_start_hook_env: Vec::new(),
                 container_workdir: None,
+                workspace_root_identity: None,
             });
             row.sandbox_pin = Some(pin);
             crate::server::test_support::seed_instances_on_disk_for_test(
@@ -4898,6 +4899,7 @@ mod durable_stop_tests {
             before_start_env: Vec::new(),
             before_start_hook_env: Vec::new(),
             container_workdir: None,
+            workspace_root_identity: None,
         });
         row.sandbox_pin = Some(pin);
         crate::server::test_support::seed_instances_on_disk_for_test("default", vec![row.clone()]);

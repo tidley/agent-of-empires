@@ -3120,7 +3120,13 @@ function AppContent({
         about={serverAbout}
         profile={serverAbout?.profile ?? ""}
         refresh={setup.refresh}
-        onLeave={() => navigate("/")}
+        onLeave={(firstSession) => {
+          navigate("/");
+          if (firstSession) {
+            setWizardPrefill(firstSession);
+            setShowSessionWizard(true);
+          }
+        }}
       />
     );
   }

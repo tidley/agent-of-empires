@@ -41,7 +41,7 @@ pub struct AgentIntegrationContribution {
     /// Requires API 28: the folder-trust record the host writes before launch.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub trust: Option<AgentTrustDeclaration>,
-    /// Requires API 32 and `acp.agent.provide`: the plugin supplies the agent's ACP adapter.
+    /// Requires API 33 and `acp.agent.provide`: the plugin supplies the agent's ACP adapter.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub acp: Option<AcpDeclaration>,
 }

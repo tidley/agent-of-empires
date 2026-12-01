@@ -1425,6 +1425,7 @@ mod runner_exit_tests {
             sandbox: None,
             profile: launch_profile("claude-code", false),
             install_binary: String::new(),
+            adapter_compat: None,
             proxy: None,
             source_profile: None,
             default_effort: None,

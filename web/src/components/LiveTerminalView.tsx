@@ -651,21 +651,24 @@ export function LiveTerminalView({ session, readOnly, active = true, surface = "
         />
       )}
 
-      {!readOnly && coarse && live.state.connected && (
-        <MobileTerminalToolbar
-          keys={webSettings.mobileToolbarKeys}
-          captureWriteAdmission={captureWriteAdmission}
-          sendData={sendToolbarKeys}
-          sendPaste={sendToolbarPaste}
-          onCompose={openCompose}
-          inputElRef={inputRef}
-          keyboardOpen={inputFocused}
-          compact={!keyboardOpen && !inputFocused}
-          ctrlActive={ctrlActive}
-          onCtrlToggle={() => setCtrlActive((v) => !v)}
-          onCtrlClear={clearCtrl}
-        />
-      )}
+      {!readOnly &&
+        coarse &&
+        live.state.connected &&
+        (webSettings.mobileKeyBar === "always" || keyboardOpen || inputFocused) && (
+          <MobileTerminalToolbar
+            keys={webSettings.mobileToolbarKeys}
+            captureWriteAdmission={captureWriteAdmission}
+            sendData={sendToolbarKeys}
+            sendPaste={sendToolbarPaste}
+            onCompose={openCompose}
+            inputElRef={inputRef}
+            keyboardOpen={inputFocused}
+            compact={!keyboardOpen && !inputFocused}
+            ctrlActive={ctrlActive}
+            onCtrlToggle={() => setCtrlActive((v) => !v)}
+            onCtrlClear={clearCtrl}
+          />
+        )}
 
       {composeOpen && (
         <TerminalComposeSheet

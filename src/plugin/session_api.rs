@@ -145,6 +145,7 @@ async fn capabilities_get(profile: &str) -> Result<Value, DispatchError> {
     let catalog = load_catalog().await;
     let (registry, config) = registry_and_config(profile, None).await?;
     let session = &config.session;
+    let default_agent = config.acp.resolved_default_agent();
     let mut ids: Vec<String> = registry
         .list()
         .into_iter()
@@ -188,6 +189,7 @@ async fn capabilities_get(profile: &str) -> Result<Value, DispatchError> {
                                 entry,
                                 &registry,
                                 session,
+                                default_agent,
                             ) {
                                 ModeDecision::Class(class) => class,
                                 // Advertised modes always classify; fail
@@ -377,6 +379,7 @@ async fn admit_and_create(
         entry,
         &registry,
         &config.session,
+        config.acp.resolved_default_agent(),
     ) {
         ModeDecision::Class(class) => class,
         ModeDecision::UnknownMode => {
